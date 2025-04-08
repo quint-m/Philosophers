@@ -22,7 +22,7 @@ void	*program_monitor(void *param)
 		if (philosopher_has_starved(program)
 			|| philosopher_count_meals(program))
 			break ;
-		usleep(500);
+		usleep(50);
 	}
 	return (0);
 }

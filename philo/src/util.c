@@ -63,7 +63,7 @@ int	acc_usleep(size_t m_sec)
 
 	start = get_time();
 	while ((get_time() - start) < m_sec)
-		usleep(475);
+		usleep(500);
 	return (0);
 }
 

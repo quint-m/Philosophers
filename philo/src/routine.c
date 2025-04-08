@@ -13,9 +13,9 @@
 #include "philo.h"
 #include <pthread.h>
 
-static void	pick_fork(t_philosopher *philo)
+static void	pick_fork(int even, t_philosopher *philo)
 {
-	if (philo->l_fork > philo->r_fork)
+	if (even)
 	{
 		pthread_mutex_lock(philo->r_fork);
 		info(philo, "has taken a fork");
@@ -44,9 +44,9 @@ void	p_eat(t_philosopher *philo)
 		acc_usleep(philo->ttd);
 		return ;
 	}
-	pick_fork(philo);
-	pthread_mutex_lock(philo->eat_mutex);
+	pick_fork(philo->p_num % 2 == 0, philo);
 	info(philo, "is eating");
+	pthread_mutex_lock(philo->eat_mutex);
 	philo->last_meal = get_time();
 	philo->meal_count++;
 	pthread_mutex_unlock(philo->eat_mutex);
@@ -63,5 +63,6 @@ void	p_think(t_philosopher *philo)
 		return ;
 	info(philo, "is thinking");
 	delay = (philo->ttd - philo->tte - philo->tts) / 5;
+	clamp(&delay, 100, 0);
 	acc_usleep(delay);
 }
