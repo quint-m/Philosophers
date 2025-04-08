@@ -1,0 +1,42 @@
+[
+    {
+        "command": "cc -c -Wall -Wextra -Werror -o obj/util.o -I./includes/ src/util.c",
+        "directory": "/home/qmennen/projects/philo_fail/philo",
+        "file": "/home/qmennen/projects/philo_fail/philo/src/util.c"
+    },
+    {
+        "command": "cc -c -Wall -Wextra -Werror -o obj/thread.o -I./includes/ src/thread.c",
+        "directory": "/home/qmennen/projects/philo_fail/philo",
+        "file": "/home/qmennen/projects/philo_fail/philo/src/thread.c"
+    },
+    {
+        "command": "cc -c -Wall -Wextra -Werror -o obj/routine.o -I./includes/ src/routine.c",
+        "directory": "/home/qmennen/projects/philo_fail/philo",
+        "file": "/home/qmennen/projects/philo_fail/philo/src/routine.c"
+    },
+    {
+        "command": "cc -c -Wall -Wextra -Werror -o obj/program.o -I./includes/ src/program.c",
+        "directory": "/home/qmennen/projects/philo_fail/philo",
+        "file": "/home/qmennen/projects/philo_fail/philo/src/program.c"
+    },
+    {
+        "command": "cc -c -Wall -Wextra -Werror -o obj/philosopher.o -I./includes/ src/philosopher.c",
+        "directory": "/home/qmennen/projects/philo_fail/philo",
+        "file": "/home/qmennen/projects/philo_fail/philo/src/philosopher.c"
+    },
+    {
+        "command": "cc -c -Wall -Wextra -Werror -o obj/main.o -I./includes/ src/main.c",
+        "directory": "/home/qmennen/projects/philo_fail/philo",
+        "file": "/home/qmennen/projects/philo_fail/philo/src/main.c"
+    },
+    {
+        "command": "cc -c -Wall -Wextra -Werror -o obj/fork.o -I./includes/ src/fork.c",
+        "directory": "/home/qmennen/projects/philo_fail/philo",
+        "file": "/home/qmennen/projects/philo_fail/philo/src/fork.c"
+    },
+    {
+        "command": "cc -c -Wall -Wextra -Werror -o obj/validation.o -I./includes/ src/validation.c",
+        "directory": "/home/qmennen/projects/philo_fail/philo",
+        "file": "/home/qmennen/projects/philo_fail/philo/src/validation.c"
+    }
+]
