@@ -6,7 +6,7 @@
 /*   By: qmennen <qmennen@student.codam.nl>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 16:28:19 by qmennen           #+#    #+#             */
-/*   Updated: 2025/04/08 13:36:18 by qmennen          ###   ########.fr       */
+/*   Updated: 2025/04/09 13:59:27 by qmennen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	philos_create(t_philosopher *philos, pthread_mutex_t *forks,
 		philos[i].is_dead = &(program->died);
 		philos[i].num_philos = program->num_philos;
 		philos[i].log_mutex = &(program->log_mutex);
-		philos[i].eat_mutex = &(program->eat_mutex);
+		pthread_mutex_init(&philos[i].eat_mutex, NULL);
 		philos[i].dead_mutex = &(program->dead_mutex);
 		philos[i].sync_mutex = &(program->sync_mutex);
 		philos[i].meal_count = 0;
@@ -68,9 +68,9 @@ void	*philosopher_routine(void *param)
 	t_philosopher	*philo;
 
 	philo = (t_philosopher *) param;
-	pthread_mutex_lock(philo->eat_mutex);
-	philo->last_meal = get_time();
-	pthread_mutex_unlock(philo->eat_mutex);
+	pthread_mutex_lock(&philo->eat_mutex);
+	philo->last_meal = get_time() + philo->num_philos;
+	pthread_mutex_unlock(&philo->eat_mutex);
 	sync_start(philo->start_time);
 	if (philo->program->meal_count == 0)
 		return (0);

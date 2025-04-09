@@ -6,7 +6,7 @@
 /*   By: qmennen <qmennen@student.codam.nl>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 15:20:49 by qmennen           #+#    #+#             */
-/*   Updated: 2025/04/09 11:43:22 by qmennen          ###   ########.fr       */
+/*   Updated: 2025/04/09 13:59:05 by qmennen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ typedef struct s_philosopher
 	pthread_mutex_t		*l_fork;
 	pthread_mutex_t		*r_fork;
 	pthread_mutex_t		*log_mutex;
-	pthread_mutex_t		*eat_mutex;
+	pthread_mutex_t		eat_mutex;
 	pthread_mutex_t		*dead_mutex;
 	pthread_mutex_t		*sync_mutex;
 	struct s_program	*program;
@@ -105,4 +105,5 @@ void	info(t_philosopher *philo, char *msg);
 int		acc_usleep(size_t milliseconds);
 void	sync_start(int start);
 void	on_error(t_program *p, pthread_mutex_t *f);
+void	destroy_all(t_program *p, pthread_mutex_t *f);
 #endif

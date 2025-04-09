@@ -6,7 +6,7 @@
 /*   By: qmennen <qmennen@student.codam.nl>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 15:19:47 by qmennen           #+#    #+#             */
-/*   Updated: 2025/04/09 11:43:06 by qmennen          ###   ########.fr       */
+/*   Updated: 2025/04/09 13:56:56 by qmennen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,6 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	threads_start(philos, &program);
-	forks_destroy(forks, &program);
-	program_destroy(&program);
+	destroy_all(&program, forks);
 	return (0);
 }

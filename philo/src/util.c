@@ -6,7 +6,7 @@
 /*   By: qmennen <qmennen@student.codam.nl>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 16:31:27 by qmennen           #+#    #+#             */
-/*   Updated: 2025/04/08 11:35:54 by qmennen          ###   ########.fr       */
+/*   Updated: 2025/04/09 13:51:12 by qmennen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,5 +72,7 @@ int	acc_usleep(size_t m_sec)
 void	sync_start(int start)
 {
 	while (get_time() < start)
-		continue ;
+	{
+		usleep(100);
+	}
 }
