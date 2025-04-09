@@ -71,7 +71,7 @@ void	*philosopher_routine(void *param)
 	pthread_mutex_lock(philo->eat_mutex);
 	philo->last_meal = get_time();
 	pthread_mutex_unlock(philo->eat_mutex);
-	sync_start(philo->start_time);
+	sync_start(philo->program->start_time);
 	if (philo->program->meal_count == 0)
 		return (0);
 	if (philo->num_philos == 1)

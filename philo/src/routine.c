@@ -66,7 +66,5 @@ void	p_think(t_philosopher *philo)
 	delay = max * (1.0 - (elapsed / (float) philo->ttd));
 	if (delay < 0)
 		delay = 0;
-	else if (delay > 10)
-		delay = 10;
 	acc_usleep(delay);
 }

@@ -22,9 +22,9 @@ int	threads_create(t_philosopher *philos, t_program *program)
 	program->start_time = get_time();
 	while (i < program->num_philos)
 	{
+		philos[i].start_time = program->start_time;
 		err += pthread_create(&(philos[i].thread), NULL,
 				philosopher_routine, (void *)&philos[i]);
-		philos[i].start_time = program->start_time;
 		if (err != 0)
 			return (err);
 		i++;
