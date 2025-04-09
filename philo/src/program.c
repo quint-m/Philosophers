@@ -28,6 +28,57 @@ void	*program_monitor(void *param)
 	return (0);
 }
 
+int	philosopher_count_meals(t_program *program)
+{
+	int	i;
+	int	flag;
+
+	if (program->meal_count < 0)
+		return (0);
+	i = 0;
+	flag = 1;
+	while (i < program->num_philos)
+	{
+		pthread_mutex_lock(program->philosophers[i].eat_mutex);
+		if (program->philosophers[i].meal_count < program->meal_count)
+			flag = 0;
+		pthread_mutex_unlock(program->philosophers[i].eat_mutex);
+		i++;
+	}
+	if (flag)
+	{
+		pthread_mutex_lock(&(program->dead_mutex));
+		program->died = 1;
+		pthread_mutex_unlock(&(program->dead_mutex));
+	}
+	return (flag);
+}
+
+int	philosopher_has_starved(t_program *program)
+{
+	int				i;
+	int				diff;
+
+	i = 0;
+	diff = 0;
+	while (i < program->num_philos)
+	{
+		pthread_mutex_lock(&program->eat_mutex);
+		diff = get_time() - program->philosophers[i].last_meal;
+		pthread_mutex_unlock(&program->eat_mutex);
+		if (diff >= program->time_to_die)
+		{
+			info(&program->philosophers[i], "died");
+			pthread_mutex_lock(&program->dead_mutex);
+			*(program->philosophers[i].is_dead) = 1;
+			pthread_mutex_unlock(&program->dead_mutex);
+			return (1);
+		}
+		i++;
+	}
+	return (0);
+}
+
 int	program_create(char **args, t_program *program)
 {
 	int	e;

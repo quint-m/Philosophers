@@ -39,14 +39,6 @@ void	p_sleep(t_philosopher *philo)
 
 void	p_eat(t_philosopher *philo)
 {
-	if (philo->r_fork == NULL)
-	{
-		pthread_mutex_lock(philo->l_fork);
-		info(philo, "has taken a fork");
-		acc_usleep(philo->ttd);
-		pthread_mutex_unlock(philo->l_fork);
-		return ;
-	}
 	pick_fork(philo->p_num % 2 == 0, philo);
 	info(philo, "is eating");
 	pthread_mutex_lock(philo->eat_mutex);

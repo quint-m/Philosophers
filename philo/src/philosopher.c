@@ -54,6 +54,15 @@ int	philosopher_check_dead(t_philosopher *philo)
 	return (0);
 }
 
+static void	*single_philo(t_philosopher *philo)
+{
+	pthread_mutex_lock(philo->l_fork);
+	info(philo, "has taken a fork");
+	acc_usleep(philo->ttd);
+	pthread_mutex_unlock(philo->l_fork);
+	return (0);
+}
+
 void	*philosopher_routine(void *param)
 {
 	t_philosopher	*philo;
@@ -63,6 +72,10 @@ void	*philosopher_routine(void *param)
 	philo->last_meal = get_time();
 	pthread_mutex_unlock(philo->eat_mutex);
 	sync_start(philo->start_time);
+	if (philo->program->meal_count == 0)
+		return (0);
+	if (philo->num_philos == 1)
+		return (single_philo(philo));
 	if (philo->p_num % 2 == 0)
 		acc_usleep(1);
 	while (!philosopher_check_dead(philo))
@@ -70,57 +83,6 @@ void	*philosopher_routine(void *param)
 		p_eat(philo);
 		p_sleep(philo);
 		p_think(philo);
-	}
-	return (0);
-}
-
-int	philosopher_count_meals(t_program *program)
-{
-	int	i;
-	int	flag;
-
-	if (program->meal_count < 0)
-		return (0);
-	i = 0;
-	flag = 1;
-	while (i < program->num_philos)
-	{
-		pthread_mutex_lock(program->philosophers[i].eat_mutex);
-		if (program->philosophers[i].meal_count < program->meal_count)
-			flag = 0;
-		pthread_mutex_unlock(program->philosophers[i].eat_mutex);
-		i++;
-	}
-	if (flag)
-	{
-		pthread_mutex_lock(&(program->dead_mutex));
-		program->died = 1;
-		pthread_mutex_unlock(&(program->dead_mutex));
-	}
-	return (flag);
-}
-
-int	philosopher_has_starved(t_program *program)
-{
-	int				i;
-	int				diff;
-
-	i = 0;
-	diff = 0;
-	while (i < program->num_philos)
-	{
-		pthread_mutex_lock(&program->eat_mutex);
-		diff = get_time() - program->philosophers[i].last_meal;
-		pthread_mutex_unlock(&program->eat_mutex);
-		if (diff >= program->time_to_die)
-		{
-			info(&program->philosophers[i], "died");
-			pthread_mutex_lock(&program->dead_mutex);
-			*(program->philosophers[i].is_dead) = 1;
-			pthread_mutex_unlock(&program->dead_mutex);
-			return (1);
-		}
-		i++;
 	}
 	return (0);
 }
