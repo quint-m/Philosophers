@@ -12,7 +12,7 @@
 
 #include "philo.h"
 
-int		ft_atoi(char *s)
+int	ft_atoi(char *s)
 {
 	unsigned long long int	result;
 	int						i;
