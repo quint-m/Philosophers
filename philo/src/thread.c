@@ -19,20 +19,17 @@ int	threads_create(t_philosopher *philos, t_program *program)
 
 	i = 0;
 	err = 0;
-	pthread_mutex_lock(&(program->sync_mutex));
 	program->start_time = get_time();
 	while (i < program->num_philos)
 	{
 		err += pthread_create(&(philos[i].thread), NULL,
 				philosopher_routine, (void *)&philos[i]);
 		philos[i].start_time = program->start_time;
-		philos[i].last_meal = program->start_time;
 		if (err != 0)
 			return (err);
 		i++;
 	}
 	err += pthread_create(&((*program).thread), NULL, program_monitor, program);
-	pthread_mutex_unlock(&(program->sync_mutex));
 	return (err == 0);
 }
 

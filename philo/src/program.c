@@ -17,12 +17,13 @@ void	*program_monitor(void *param)
 	t_program	*program;
 
 	program = (t_program *)param;
+	sync_start(program->start_time);
 	while (1)
 	{
 		if (philosopher_has_starved(program)
 			|| philosopher_count_meals(program))
 			break ;
-		usleep(50);
+		usleep(500);
 	}
 	return (0);
 }
@@ -32,13 +33,13 @@ int	program_create(char **args, t_program *program)
 	int	e;
 
 	e = 0;
-	program->num_philos = ft_atol(args[1]);
-	program->time_to_die = ft_atol(args[2]);
-	program->time_to_eat = ft_atol(args[3]);
-	program->time_to_sleep = ft_atol(args[4]);
+	program->num_philos = ft_atoi(args[1]);
+	program->time_to_die = ft_atoi(args[2]);
+	program->time_to_eat = ft_atoi(args[3]);
+	program->time_to_sleep = ft_atoi(args[4]);
 	program->died = 0;
 	if (args[5])
-		program->meal_count = ft_atol(args[5]);
+		program->meal_count = ft_atoi(args[5]);
 	else
 		program->meal_count = -1;
 	e += pthread_mutex_init(&(program->log_mutex), NULL);

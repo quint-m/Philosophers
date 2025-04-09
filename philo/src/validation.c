@@ -30,9 +30,9 @@ static int	is_number(char *str)
 
 static int	is_valid_number(int i, char *str)
 {
-	long	num;
+	int	num;
 
-	num = ft_atol(str);
+	num = ft_atoi(str);
 	if (num <= 0 || (num > MAX_PHILO && i == 1) || (num > INT_MAX))
 		return (0);
 	return (1);

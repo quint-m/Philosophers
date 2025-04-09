@@ -97,9 +97,9 @@ int		philosopher_has_starved(t_program *program);
  *
  * Utility
  */
-long	ft_atol(char *s);
+int		ft_atoi(char *s);
 int		get_time(void);
 void	info(t_philosopher *philo, char *msg);
 int		acc_usleep(size_t milliseconds);
-void	clamp(int *n, int max, int min);
+void	sync_start(int start);
 #endif

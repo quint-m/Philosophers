@@ -12,10 +12,10 @@
 
 #include "philo.h"
 
-long	ft_atol(char *s)
+int		ft_atoi(char *s)
 {
-	long	result;
-	int		i;
+	unsigned long long int	result;
+	int						i;
 
 	result = 0;
 	i = 0;
@@ -23,9 +23,11 @@ long	ft_atol(char *s)
 	{
 		result *= 10;
 		result += (s[i] - '0');
+		if (result > INT_MAX)
+			return (-1);
 		i++;
 	}
-	return (result);
+	return ((int) result);
 }
 
 /**
@@ -67,10 +69,8 @@ int	acc_usleep(size_t m_sec)
 	return (0);
 }
 
-void	clamp(int *n, int max, int min)
+void	sync_start(int start)
 {
-	if (*n > max)
-		*n = max;
-	if (*n < min)
-		*n = min;
+	while (get_time() < start)
+		continue ;
 }

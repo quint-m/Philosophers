@@ -59,12 +59,12 @@ void	*philosopher_routine(void *param)
 	t_philosopher	*philo;
 
 	philo = (t_philosopher *) param;
-	pthread_mutex_lock(philo->log_mutex);
-	pthread_mutex_unlock(philo->log_mutex);
+	pthread_mutex_lock(philo->eat_mutex);
+	philo->last_meal = get_time();
+	pthread_mutex_unlock(philo->eat_mutex);
+	sync_start(philo->start_time);
 	if (philo->p_num % 2 == 0)
 		acc_usleep(1);
-	pthread_mutex_lock(philo->sync_mutex);
-	pthread_mutex_unlock(philo->sync_mutex);
 	while (!philosopher_check_dead(philo))
 	{
 		p_eat(philo);
