@@ -38,7 +38,8 @@ $(OBJ_DIR)	:
 		@mkdir -p $(OBJ_DIR)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)%.c | $(OBJ_DIR)
-		$(CC) $(CCFLAG) -c $< -o $@ -I$(HDR_DIR)
+		@printf "* compiling $< *\r"
+		@$(CC) $(CCFLAG) -c $< -o $@ -I$(HDR_DIR)
 
 clean		:
 		@rm -rf $(OBJ_DIR)
