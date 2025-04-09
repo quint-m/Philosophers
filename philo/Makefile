@@ -18,7 +18,7 @@ HDR_DIR		=	./includes/
 
 
 SRC_DIR		=	./src/
-SRC_FILE	=	util.c thread.c routine.c program.c philosopher.c main.c fork.c validation.c
+SRC_FILE	=	util.c thread.c routine.c program.c philosopher.c main.c fork.c validation.c system.c
 
 SOURCES		=	$(addprefix $(SRC_DIR), $(SRC_FILE))
 

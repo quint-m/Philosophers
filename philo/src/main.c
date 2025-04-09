@@ -6,18 +6,11 @@
 /*   By: qmennen <qmennen@student.codam.nl>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 15:19:47 by qmennen           #+#    #+#             */
-/*   Updated: 2025/04/08 13:34:52 by qmennen          ###   ########.fr       */
+/*   Updated: 2025/04/09 11:43:06 by qmennen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-
-static void	on_error(t_program *p, pthread_mutex_t *f)
-{
-	write(2, RED "An error occurred during philo execution\n" RESET, 41);
-	program_destroy(p);
-	forks_destroy(f, p);
-}
 
 static int	initialize(char **argv, t_philosopher *philos, t_program *program,
 	pthread_mutex_t *forks)

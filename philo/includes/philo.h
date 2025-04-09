@@ -6,7 +6,7 @@
 /*   By: qmennen <qmennen@student.codam.nl>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/13 15:20:49 by qmennen           #+#    #+#             */
-/*   Updated: 2025/04/08 11:11:07 by qmennen          ###   ########.fr       */
+/*   Updated: 2025/04/09 11:43:22 by qmennen          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@
 
 # define RED "\001\033[0;31m\002"
 # define RESET "\001\033[0m\002"
+# define SUCCESS 1
+# define FAILURE
 
 typedef enum s_state
 {
@@ -102,4 +104,5 @@ int		get_time(void);
 void	info(t_philosopher *philo, char *msg);
 int		acc_usleep(size_t milliseconds);
 void	sync_start(int start);
+void	on_error(t_program *p, pthread_mutex_t *f);
 #endif
