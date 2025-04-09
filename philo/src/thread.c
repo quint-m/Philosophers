@@ -19,7 +19,7 @@ int	threads_create(t_philosopher *philos, t_program *program)
 
 	i = 0;
 	err = 0;
-	program->start_time = get_time();
+	program->start_time = get_time() + program->num_philos;
 	while (i < program->num_philos)
 	{
 		philos[i].start_time = program->start_time;

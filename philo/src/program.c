@@ -17,7 +17,7 @@ void	*program_monitor(void *param)
 	t_program	*program;
 
 	program = (t_program *)param;
-	sync_start(program->start_time);
+	sync_start(program->start_time + 1);
 	while (1)
 	{
 		if (philosopher_has_starved(program)
