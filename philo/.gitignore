@@ -3,3 +3,5 @@ compile_commands.json
 errors_log
 .cache
 .vscode
+obj
+philo
