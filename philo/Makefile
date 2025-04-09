@@ -31,7 +31,7 @@ OBJECTS		=	$(addprefix $(OBJ_DIR), $(OBJ_FILE))
 all			:	$(NAME)
 
 $(NAME)		:	$(OBJECTS)
-		$(CC) $(CCFLAG) $(OBJECTS) -o $(NAME) -I$(HDR_DIR)
+		@$(CC) $(CCFLAG) $(OBJECTS) -o $(NAME) -I$(HDR_DIR)
 		@echo "\033[0;92m* $(NAME) program file was created *\033[0m"
 
 $(OBJ_DIR)	:
