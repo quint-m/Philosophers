@@ -62,7 +62,7 @@ void	p_think(t_philosopher *philo)
 	pthread_mutex_lock(&philo->eat_mutex);
 	elapsed = get_time() - philo->last_meal;
 	pthread_mutex_unlock(&philo->eat_mutex);
-	max = (philo->ttd - philo->tte) * 0.2;
+	max = (philo->ttd - philo->tte) * 0.5;
 	delay = max * (1.0 - (elapsed / (float) philo->ttd));
 	if (delay < 0)
 		delay = 0;
